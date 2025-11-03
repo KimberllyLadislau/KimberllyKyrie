@@ -1,0 +1,313 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Paleta de cores nova */
+:root {
+  --cor-fundo: #0A0A0D;          /* preto absoluto */
+  --cor-primaria: #4B0082;       /* roxo escuro */
+  --cor-secundaria: #1E3A8A;     /* azul escuro */
+  --cor-texto: #E1E1E6;          /* cinza clarinho */
+  --cor-texto-secundario: #A1A1AA; 
+  --cor-botao: #4B0082;          
+  --cor-botao-hover: #1E3A8A;    
+  --cor-borda-input: #3B3B45;    
+  --cor-fundo-footer: #121214;   
+  --cor-texto-footer: #8B8B99;   
+}
+
+/* Container centralizado */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* Header */
+header {
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin-left: 20px;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+nav ul.menu {
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 25px;
+  margin-right: 20px;
+}
+
+nav ul.menu li a {
+  color: var(--cor-texto);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+nav ul.menu li a:hover,
+nav ul.menu li a.active {
+  background-color: var(--cor-botao-hover);
+}
+
+/* Seções */
+.section {
+  background-color: var(--cor-secundaria);
+  margin: 30px 0;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.section h2,
+.section h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+/* Texto padrão */
+p {
+  color: var(--cor-texto-secundario);
+  line-height: 1.6;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+
+/* Cards gerais */
+.cursos-grid, .projetos-grid, .highlights {
+  display: grid;
+  gap: 20px;
+}
+
+.curso-card, .projeto-card, .highlight-box, .skill {
+  background-color: #1A1A1A;
+  color: var(--cor-texto);
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.curso-card:hover, .projeto-card:hover, .highlight-box:hover, .skill:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+}
+
+/* Ajuste de imagens */
+.curso-card img, .projeto-card img, .highlight-box img, .skill img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* Botões */
+.btn, .btn-projeto, .form-contato button {
+  background-color: var(--cor-botao);
+  color: var(--cor-texto);
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.botoes-sobre {
+  margin: 0 auto 20px auto; /* centraliza e dá espaçamento abaixo */
+}
+
+
+.btn:hover, .btn-projeto:hover, .form-contato button:hover {
+  background-color: var(--cor-botao-hover);
+}
+
+/* Formulários */
+.form-contato input,
+.form-contato textarea {
+  background-color: #1A1A1A;
+  color: var(--cor-texto);
+  border: 1.8px solid var(--cor-borda-input);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.form-contato input:focus,
+.form-contato textarea:focus {
+  border-color: var(--cor-primaria);
+  background-color: #2C2C2C;
+}
+
+/* Footer */
+footer {
+  background-color: var(--cor-fundo-footer);
+  color: var(--cor-texto-footer);
+  text-align: center;
+  padding: 18px 10px;
+  font-size: 0.9rem;
+  margin-top: 40px;
+}
+
+/* Hero e Destaques */
+.hero, .sobre, .cursos, .projetos {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.hero h1 span,
+.highlight-box i,
+.skill i {
+  color: var(--cor-primaria);
+  margin: 20px; /* espaço em todos os lados */
+  /* ou */
+  margin-top: 10px;
+  margin-right: 15px;
+  margin-bottom: 10px;
+  margin-left: 15px;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  nav ul.menu {
+    flex-direction: column;
+    gap: 12px;
+    margin-right: 0;
+    padding-left: 20px;
+  }
+  header h1 {
+    font-size: 1.5rem;
+  }
+  .cursos-grid, .projetos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Foto da seção Sobre */
+.foto-hero {
+  width: 250px;       /* ajuste o tamanho que quiser */
+  height: 250px;      /* manter quadrado para borda circular */
+  border-radius: 50%; /* deixa circular */
+  object-fit: cover;  /* mantém proporção e recorta se necessário */
+  border: 3px solid var(--cor-primaria); /* borda roxa */
+  display: block;
+  margin: 0 auto 20px auto; /* centraliza e dá espaçamento abaixo */
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .foto-sobre {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* Foto da seção Sobre */
+.foto-sobre {
+  width: 250px;       /* ajuste o tamanho que quiser */
+  height: 250px;      /* manter quadrado para borda circular */
+  border-radius: 50%; /* deixa circular */
+  object-fit: cover;  /* mantém proporção e recorta se necessário */
+  border: 3px solid var(--cor-primaria); /* borda roxa */
+  display: block;
+  margin: 0 auto 20px auto; /* centraliza e dá espaçamento abaixo */
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .foto-sobre {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* Centraliza e estiliza a seção de contato */
+#contato {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* Caixa do formulário */
+.caixa-contato {
+  background-color: #f9f9f9; /* cor suave de fundo */
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  max-width: 500px;
+  margin: 0 auto 30px; /* centraliza e dá espaçamento abaixo */
+  padding: 30px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Formulário */
+.form-contato {
+  display: flex;
+  flex-direction: column; /* deixa um abaixo do outro */
+  gap: 15px; /* espaçamento entre os campos */
+}
+
+/* Inputs e textarea */
+.form-contato input,
+.form-contato textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  resize: none;
+}
+
+/* Botão de envio */
+.form-contato button {
+  background-color: #4a148c;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.form-contato button:hover {
+  background-color: #6a1b9a;
+}
+
+/* Link do currículo */
+.curriculo-link {
+  margin-top: 20px;
+}
+
+.curriculo-link a {
+  color: #4a148c;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.curriculo-link a:hover {
+  text-decoration: underline;
+}
+
+/* Informações de contato */
+.contato-info {
+  margin-top: 30px;
+  font-size: 16px;
+}
